@@ -140,4 +140,30 @@ def generate_safe_prime(k):
 
 #Q6
 def bsgs(n, g, p):
-    return
+    """
+    Résout g^x = n (mod p) pour x, avec g générateur modulo p
+    en utilisant l'algorithme Baby-Step Giant-Step.
+    """
+    from math import isqrt
+
+    N = p - 1  # ordre du groupe multiplicatif modulo p
+    m = isqrt(N) + 1  # taille des "baby steps"
+
+    # Baby steps : construire un dictionnaire {g^j mod p : j}
+    baby_steps = {}
+    gj = 1
+    for j in range(m):
+        baby_steps[gj] = j
+        gj = (gj * g) % p
+
+    # Calculer g^(-m) mod p
+    g_inv_m = pow(g, -m, p)  # inverse modulo p
+
+    # Giant steps : parcourir n * g^(-m*i) jusqu'à trouver correspondance
+    gamma = n
+    for i in range(m):
+        if gamma in baby_steps:
+            return i * m + baby_steps[gamma]
+        gamma = (gamma * g_inv_m) % p
+
+    return None  # si aucune solution n'est trouvée
