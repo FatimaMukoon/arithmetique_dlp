@@ -124,17 +124,15 @@ def find_generator(p, factors_p_minus1):
 #Q5
 import random
 
-def generate_safe_prime(k):
+
+def generate_safe_prime(bits):
     while True:
-        # On suppose que k est suffisamment grand pour éviter des problèmes avec la plage.
-        q = 2 * k + 1  # q est un nombre premier probable, on le calcule
+        # Choisir un nombre premier q aléatoire de la taille souhaitée
+        q = random.getrandbits(bits - 1)
+        q |= (1 << (bits - 2)) | 1  # S'assurer que q a bien la bonne taille et est impair
 
-        # Vérifier si q est un nombre premier probable
         if is_probable_prime(q):
-            # Calculer p en fonction de q
             p = 2 * q + 1
-
-            # Vérifier si p est aussi un nombre premier probable
             if is_probable_prime(p):
                 return p
 
